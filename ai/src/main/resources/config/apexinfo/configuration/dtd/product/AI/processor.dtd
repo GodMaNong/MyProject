@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+        <!ELEMENT configurations (configuration*)>
+        <!ELEMENT configuration (processor+)>
+        <!ATTLIST configuration name ID #REQUIRED>
+        <!ATTLIST configuration description CDATA #REQUIRED>
+        <!ATTLIST configuration event CDATA #REQUIRED>
+        <!ELEMENT processor EMPTY>
+        <!ATTLIST processor name CDATA #REQUIRED>
+        <!ATTLIST processor description CDATA #REQUIRED>
+        <!ATTLIST processor processor CDATA #REQUIRED>
+        <!ATTLIST processor param CDATA #IMPLIED>
+        <!ATTLIST processor pluginId CDATA #IMPLIED>

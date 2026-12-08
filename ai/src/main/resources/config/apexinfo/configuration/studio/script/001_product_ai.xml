@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configurations SYSTEM "http://apexinfo.com.cn/apexinfo/dtd/studio/script.dtd">
+<configurations>
+  <configuration
+          name="AI"
+          description="AI配置桥接器"
+          provider="com.apexinfo.livecloud.server.plugins.product.ai.studio.AIAgentProvider"
+  />
+</configurations>

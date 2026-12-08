@@ -1,0 +1,12 @@
+{
+  "id": "livecloud/server/plugins/product/ai/control/taskChain",
+  "version": "1.0.0-202609011721",
+  "description": "AI任务编排插件",
+  "dependencies": {
+    "plugins": [
+      {
+        "id": "livecloud/server/core"
+      }
+    ]
+  }
+}

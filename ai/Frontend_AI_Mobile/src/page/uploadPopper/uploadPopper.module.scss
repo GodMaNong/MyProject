@@ -1,0 +1,33 @@
+.AIUploadPopper {
+  z-index: 1209 !important;
+
+  >div[class*="MuiBackdrop-root"] {
+    background-color: transparent;
+  }
+
+  >div[class*="MuiPaper-root"] {
+    border-radius: 6px 6px 6px 6px;
+    background: var(--dark-screen-input-bg, #FFFFFF);
+    box-shadow: 0px 4px 41px 0px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.AIUploadOperateBox {
+  width: fit-content;
+  padding: 0.5rem .75rem;
+
+  .operateItem {
+    width: fit-content;
+    height: 2rem;
+    font-size: .875rem;
+    gap: .3rem;
+
+    >input {
+      display: none;
+    }
+
+    >span {
+      white-space: pre;
+    }
+  }
+}

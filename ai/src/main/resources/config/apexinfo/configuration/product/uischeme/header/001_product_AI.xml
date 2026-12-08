@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configurations>
+    <configuration
+            name="product.uischeme.header.ai" description="AI助手"
+            service="com.apexinfo.livecloud.server.plugins.product.ai.AIHeaderConfigService"
+    />
+</configurations>

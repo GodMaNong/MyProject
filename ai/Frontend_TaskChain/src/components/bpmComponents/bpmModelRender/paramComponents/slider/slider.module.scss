@@ -1,0 +1,66 @@
+.root {
+  width: 100%;
+  gap: 0.5rem;
+
+  >span[class*="lb-MuiSlider-root"] {
+    color: #517CF4;
+    height: 8px !important;
+
+    >span[class*="lb-MuiSlider-track"] {
+      height: 8px !important;
+      border-radius: 10px !important;
+    }
+
+    >span[class*="Mui-focusVisible"] {
+      box-shadow: 0px 0px 0px 8px rgba(81, 124, 244, 0.16) !important;
+    }
+
+    >span[class*="lb-MuiSlider-thumb"] {
+      margin-top: -3px !important;
+
+      &:hover {
+        box-shadow: 0px 0px 0px 8px rgba(81, 124, 244, 0.16) !important;
+      }
+    }
+
+    >span[class*="lb-MuiSlider-rail"] {
+      border-radius: 10px !important;
+      height: 8px !important;
+    }
+  }
+
+  >div[class*="lb-MuiInput-root"] {
+    width: 7rem;
+    background: #1E293A !important;
+    color: #CFD3DC !important;
+    border-color: #4C4D4F !important;
+    min-height: 2.5rem;
+
+    >span {
+      >button {
+        >span {
+          >svg {
+            fill: #517CF4 !important;
+          }
+        }
+      }
+    }
+
+    >input {
+      color: #CFD3DC !important;
+    }
+
+    &::placeholder {
+      color: #CFD3DC !important;
+    }
+
+    &:hover {
+      border-color: #517CF4 !important;
+    }
+
+    &:focus-within {
+      border-color: #517CF4 !important;
+      box-shadow: 0px 0px 4px 0px #517CF4 !important;
+    }
+  }
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configurations SYSTEM "http://apexinfo.com.cn/apexinfo/dtd/param.dtd">
+<configurations>
+    <configuration group="AI配置" name="livecloud.param.ai.enabled" description="启用AI智能助手，默认禁用" paramType="1" valueType="Boolean"
+                   value="" defaultValue="false" rangeValue="true|启用;false|禁用"/>
+    <configuration group="AI配置" name="livecloud.param.ai.display.position" description="AI智能助手显示位置" paramType="1" valueType="MultiSelect"
+                   value="" defaultValue="toolbar" rangeValue="toolbar|工具栏;sidebar|侧边栏" />
+    <configuration group="AI配置" name="livecloud.param.ai.connect.url" description="AI智能助手连接地址" paramType="1"
+                   valueType="String" value="" defaultValue=""/>
+    <configuration group="AI配置" name="livecloud.param.ai.show.Mode" description="AI显示模式" paramType="1"
+                   valueType="Select" rangeValue="1|普通模式;2|炫彩模式" value=""  defaultValue="1"/>
+    <configuration group="AI配置" name="livecloud.param.ai.operation.displays.location" description="AI操作栏显示位置" paramType="1"
+                   valueType="Select" rangeValue="1|底部;2|侧边" value=""  defaultValue=""/>
+    <configuration group="AI配置" name="livecloud.param.ai.default.profile.picture.url" description="AI智能体默认头像地址" paramType="1"
+                   valueType="String"  value=""  defaultValue="/plug-in/livecloud/static/AI/picture/AI.png"/>
+    <configuration group="AI配置" name="livecloud.param.interface.welcome.message.picture.url" description="AI炫彩界面AI图片" paramType="1"
+                   valueType="String"  value=""  defaultValue="/plug-in/livecloud/static/AI/picture/AI.png"/>
+    <configuration group="AI配置" name="livecloud.param.interface.welcome.message.slogan" description="AI炫彩界面欢迎语" paramType="1"
+                   valueType="String"  value=""  defaultValue="你好,我是您的智能助手"/>
+</configurations>

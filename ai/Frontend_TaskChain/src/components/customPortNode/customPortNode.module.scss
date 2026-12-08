@@ -1,0 +1,60 @@
+.customNode {
+  background: #d5d5d5;
+  border-radius: 4px;
+  padding: 0.3rem var(--spacing);
+  position: relative;
+  transition: all 0.3s ease;
+
+  &:hover {
+    // border-color: #1890ff;
+  }
+
+  &.selected {
+    border: 1.5px solid #7BAAF8;
+    outline: 1.5px solid #EA5252;
+    outline-offset: -0.5px;
+    // background: #CC9393;
+  }
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--font-size-main);
+
+  span:first-child {
+    font-size: var(--font-size-main);
+  }
+}
+
+
+.handleTarget,
+.handleSource {
+  width: 0.6rem;
+  height: 0.6rem;
+  background: #fff;
+  border: 1.5px solid #7B68EE;
+  font-size: 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    background: #fff;
+  }
+}
+
+.handleTarget {
+  top: -6px;
+}
+
+.handleSource {
+  width: 0.5625rem;
+  height: 0.5625rem;
+}
+
+.specialHandleSource {
+  border-radius: 0 !important;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}

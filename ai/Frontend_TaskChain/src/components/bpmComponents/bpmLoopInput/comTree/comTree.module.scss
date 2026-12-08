@@ -1,0 +1,72 @@
+.menuTree {
+  width: 100%;
+
+  .disabledInput {
+    background: transparent;
+    border: none;
+  }
+
+  >div {
+    min-height: 2.5rem;
+    background: transparent;
+    border-color: transparent;
+    color: #CFD3DC;
+
+    &:hover {
+      border-color: transparent;
+    }
+
+    &:focus-within {
+      border-color: transparent;
+      box-shadow: none;
+    }
+
+    >input {
+      color: #CFD3DC;
+
+      &::placeholder {
+        color: #CFD3DC;
+      }
+    }
+  }
+
+  &:hover {
+    border-color: #517CF4;
+  }
+
+  &:focus-within {
+    border-color: #517CF4;
+    box-shadow: 0px 0px 4px 0px #517CF4;
+  }
+
+  .arrow {
+    width: 2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.bpmLoopInputPopover {
+  min-height: 2.5rem;
+  border-color: #4C4D4F;
+  color: #CFD3DC;
+
+  >div[class*="lb-MuiPopover-paper"] {
+    min-width: 10rem;
+    padding: var(--spacing);
+    background: #1e293a !important;
+    color: #CFD3DC !important;
+    border: 1px solid #4C4D4F;
+  }
+
+  &:hover {
+    border-color: #517CF4;
+  }
+
+  &:focus-within {
+    border-color: #517CF4;
+    box-shadow: 0px 0px 4px 0px #517CF4;
+  }
+}

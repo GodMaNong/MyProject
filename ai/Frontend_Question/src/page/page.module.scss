@@ -1,0 +1,20 @@
+.root {
+  width: 100%;
+  min-height: 2rem;
+  gap: 0.4rem;
+  align-items: flex-start;
+  margin-top: 0.8rem;
+
+  .item {
+    cursor: pointer;
+    line-height: 1.35rem;
+    padding: 0.3rem 0.5rem;
+    border-radius: 4px;
+    background-color: rgba(243, 244, 246, 0.5);
+    gap: 0.5rem;
+
+    &:hover {
+      font-weight: 500;
+    }
+  }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configurations SYSTEM "http://apexinfo.com.cn/apexinfo/dtd/product/AI/prompt.dtd">
+<configurations>
+    <configuration
+            name="livecloud.server.plugins.product.ai.prompt.common"
+            description="通用格式"
+            service="com.apexinfo.livecloud.server.plugins.product.ai.prompt.service.CommonPromptService"
+    >
+    </configuration>
+</configurations>

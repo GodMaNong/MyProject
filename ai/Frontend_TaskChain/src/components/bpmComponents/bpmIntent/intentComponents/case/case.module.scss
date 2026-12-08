@@ -1,0 +1,76 @@
+.root {
+  width: 100%;
+  gap: var(--spacing);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+
+  .firstItem {
+    >button {
+      &:first-child {
+        pointer-events: none;
+      }
+    }
+  }
+
+  >div {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing);
+    width: 100%;
+
+    .hiddenBtn {
+      @extend .addBtn;
+      visibility: hidden;
+    }
+
+    .addBtn {
+      background: linear-gradient(135deg, #3b82f6, #06b6d4) !important;
+      padding: 0.5rem;
+      color: #fff;
+      border-radius: 50%;
+    }
+
+    .delBtn {
+      background: #F56C6C;
+      color: #fff;
+      padding: 0.5rem;
+      border-radius: 50%;
+    }
+  }
+}
+
+.caseInput {
+  width: 100%;
+  background: #1E293A !important;
+  color: #CFD3DC !important;
+  border-color: #4C4D4F !important;
+  min-height: 2.5rem;
+
+  >span {
+    >button {
+      >span {
+        >svg {
+          fill: #CFD3DC !important;
+        }
+      }
+    }
+  }
+
+  >input {
+    color: #CFD3DC !important;
+  }
+
+  &::placeholder {
+    color: #CFD3DC !important;
+  }
+
+  &:hover {
+    border-color: #517CF4 !important;
+  }
+
+  &:focus-within {
+    border-color: #517CF4 !important;
+    box-shadow: 0px 0px 4px 0px #517CF4 !important;
+  }
+}

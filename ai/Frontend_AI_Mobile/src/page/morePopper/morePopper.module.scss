@@ -1,0 +1,56 @@
+.aiMorePopper {
+  z-index: 1209 !important;
+
+  >div[class*="MuiBackdrop-root"] {
+    background-color: transparent;
+  }
+
+  >div[class*="MuiPaper-root"] {
+    border-radius: 6px 6px 6px 6px;
+    background: var(--dark-screen-input-bg, #FFFFFF);
+    box-shadow: 0px 4px 41px 0px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.aiMoreList {
+  width: 8.5rem;
+  overflow: auto;
+  // padding: 0px .8rem;
+
+  .item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: .8rem;
+    height: 2rem;
+    // border-bottom: 1px solid var(--border);
+    gap: .5rem;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+
+    &:hover {
+      background-color: var(--dark-screen-active-bg, #F7F9FC);
+    }
+
+    &::after {
+      position: absolute;
+      content: " ";
+      bottom: 0px;
+      left: .8rem;
+      width: calc(100% - 1.6rem);
+      height: 1px;
+      background-color: var(--border);
+      // background-color: var(--dark-screen-hover-bg, #F7F9FC);
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .itemName {
+      flex: 1;
+      font-size: .875rem;
+    }
+  }
+}

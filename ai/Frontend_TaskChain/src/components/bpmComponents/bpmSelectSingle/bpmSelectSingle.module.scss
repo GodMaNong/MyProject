@@ -1,0 +1,31 @@
+.root {
+  width: 100%;
+  gap: 0.5rem;
+
+  >div {
+    min-height: 2.5rem;
+    background: #1e293a;
+    border-color: #4C4D4F;
+    color: #CFD3DC;
+
+    &::placeholder {
+      color: #CFD3DC;
+    }
+
+    &:hover {
+      border-color: #517CF4;
+    }
+
+    &:focus-within {
+      border-color: #517CF4;
+      box-shadow: 0px 0px 4px 0px #517CF4;
+    }
+  }
+
+  >div[class*="select_selected"] {
+    box-shadow: 0px 0px 4px 0px #517CF4;
+    border-color: #517CF4;
+  }
+}
+
+// 修复选择器，使用更通用的匹配方式

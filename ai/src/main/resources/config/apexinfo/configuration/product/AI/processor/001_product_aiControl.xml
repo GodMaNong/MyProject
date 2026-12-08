@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configurations SYSTEM "http://apexinfo.com.cn/apexinfo/dtd/product/AI/processor.dtd">
+<configurations>
+    <configuration
+            name="livecloud.server.plugins.product.ai.control"
+            description="ai控制台输出"
+            event="livecloud.ai.event.ai.control"
+    >
+        <processor name="message" description="ai控制台输出"
+                   processor="com.apexinfo.livecloud.server.plugins.product.ai.server.AIChatService"/>
+    </configuration>
+</configurations>

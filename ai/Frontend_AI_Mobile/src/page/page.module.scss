@@ -1,0 +1,778 @@
+$border: #EAEBED;
+
+// 加载echarts
+.loadingEcharts {
+  color: #999;
+  gap: .3rem;
+
+  >div {
+    width: 1.5rem !important;
+  }
+}
+
+// 在样式文件中添加
+.think {
+  transition: 'height 0.3s ease-in-out';
+  font-size: .875rem;
+
+  &::-webkit-scrollbar {
+    width: 0px !important;
+  }
+
+  >div {
+    >p {
+      margin: 0;
+    }
+  }
+
+  .thinkInfo {
+    overflow: hidden;
+
+    div {
+      position: relative;
+      padding: 8px 8px;
+      height: auto;
+      display: block;
+      color: #999;
+      border-left: 1.5px solid var(--border);
+      // 新增文字样式
+      line-height: 1.6;
+      font-family: 'Menlo', 'Consolas', monospace; // 等宽字体更适合技术内容
+    }
+
+  }
+
+  // 展开前的最大高度
+  .thinkInfoHidden {
+    @extend.thinkInfo;
+    max-height: 3.5rem;
+    position: relative;
+    margin-bottom: .5rem;
+
+    &::after {
+      position: absolute;
+      content: "...";
+      bottom: 0px;
+      right: 1px;
+      font-size: var(--font-size-main);
+      color: #999;
+    }
+  }
+}
+
+.aiDrawArea {
+  width: 100vw;
+  height: 100vh;
+
+  >div[class*="lb-MuiBackdrop-root"] {
+    background-color: transparent;
+  }
+
+  // 面板盒子
+  .panelBox {
+    width: 100%;
+    box-shadow: 0px 8px 10px -5px rgba(0, 0, 0, 0.2), 0px 16px 24px 2px rgba(0, 0, 0, 0.14), 0px 6px 30px 5px rgba(0, 0, 0, 0.12);
+    height: 100vh;
+    background-size: 100% 100% !important;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+    right: 0px;
+    top: 0px;
+
+    // 头部
+    .head {
+      width: 100%;
+      height: 3.5rem;
+      padding: 1rem;
+
+      .headTitle {
+        flex: 1;
+        font-weight: bold;
+        cursor: none;
+        text-align: center;
+        font-size: var(--font-size-first);
+      }
+
+      >button {
+        margin-Left: 8px;
+        margin-top: -0.2rem;
+
+        &:last-child {
+          margin-top: -0.1rem;
+        }
+      }
+
+      >div {
+        cursor: pointer;
+      }
+    }
+
+    // 操作栏
+    .operateArea {
+      width: 100%;
+      padding: 0px 1rem;
+
+
+      .roleDraw {
+        width: 6.25rem;
+        height: 2rem;
+        border-radius: 6px 6px 6px 6px;
+        border: 1px solid var(--primary-main);
+        color: var(--primary-main);
+        background: rgba(25, 133, 249, 0.05);
+        padding: 0px 6px;
+        cursor: pointer;
+        gap: 0.1rem;
+
+        >img {
+          width: 1.375rem;
+          height: 1.375rem;
+          border-radius: 50%;
+        }
+
+        .currentRoleName {
+          flex: 1;
+          font-weight: bold;
+          font-size: .875rem;
+          text-align: center;
+        }
+
+        .arrowSvg {
+          margin-top: -3px;
+        }
+      }
+
+      .bottomRight {
+        flex: 1;
+        display: flex;
+        justify-content: flex-end;
+        gap: .3rem;
+
+        .item {
+          display: flex;
+          align-items: center;
+          width: fit-content;
+          background: #fff;
+          padding: 0.3rem;
+          height: 2rem;
+          border-radius: 4px;
+          gap: .3rem;
+          overflow: hidden;
+          cursor: pointer;
+          position: relative;
+
+          &:hover {
+            background-color: var(--dark-screen-active-bg, #F7F9FC);
+          }
+
+          .itemName {
+            flex: 1;
+            font-size: .875rem;
+            background-color: #fff;
+            color: var(--text-secondary);
+          }
+        }
+      }
+    }
+
+    // 对话区域
+    .content {
+      flex: 1;
+      width: 100%;
+      overflow: auto;
+      padding: 1rem 0px;
+
+      &::-webkit-scrollbar {
+        width: 0.5rem;
+      }
+
+      .talkItem {
+        width: 100%;
+        padding: 0px 1rem;
+
+        .userLogoLeft {
+          width: 100%;
+          display: flex;
+
+          // 思考和展开行
+          .thinkHead {
+            margin-left: .8rem;
+            margin-top: .3rem;
+            background: #fff;
+            padding: .3rem .3rem;
+            width: fit-content;
+            height: 2rem;
+            gap: .3rem;
+            font-size: .875rem;
+
+            .thinkTitle {
+              width: fit-content;
+              font-size: .875rem;
+
+              .loading {
+                position: relative;
+                width: 6rem;
+
+                &::after {
+                  content: '...';
+                  position: absolute;
+                  right: 0px;
+                  bottom: 0px;
+                  animation: dotFlashing 1s infinite;
+                  font-size: var(--font-size-first);
+
+                  @keyframes dotFlashing {
+                    0% {
+                      opacity: 0.3
+                    }
+
+                    50% {
+                      opacity: 1
+                    }
+
+                    100% {
+                      opacity: 0.3
+                    }
+                  }
+                }
+              }
+            }
+
+            .showMore {
+              cursor: pointer;
+              display: flex;
+              // justify-content: flex-end;
+              align-items: center;
+              font-size: var(--font-size-main);
+            }
+          }
+
+          >img {
+            width: 2.5625rem;
+            height: 2.5625rem;
+            border-radius: 50%;
+          }
+
+          .spinLoading {
+            width: 20px;
+            height: 2.5rem;
+            margin-left: 0.5rem;
+            display: flex;
+            align-items: center;
+
+            // >svg {
+            //   width: 20px !important;
+            //   height: 20px !important;
+            // }
+          }
+        }
+
+        .userLogoRight {
+          @extend .userLogoLeft;
+          justify-content: flex-end;
+          margin-top: 0.3rem;
+        }
+
+        .infoBoxLeft {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+        }
+
+        .infoBoxRight {
+          @extend .infoBoxLeft;
+          align-items: flex-end;
+        }
+
+        .talkItemLeft {
+          min-width: fit-content;
+          max-width: 100%;
+          margin-bottom: .5rem;
+          height: fit-content;
+          border-radius: 0px 6px 6px 6px;
+          // padding: .5rem;
+          font-size: var(--font-size-main);
+          box-shadow: 0px 4px 14px 0px rgba(0, 0, 0, 0.05);
+          background-color: var(--dark-screen-input-bg, #fff);
+          margin-top: .15rem;
+
+          .currentTalkProgress {
+            padding: .3rem 0;
+            color: var(--text-thirdary);
+          }
+
+          .loading {
+            position: relative;
+            width: 4rem;
+
+            &::after {
+              content: '...';
+              position: absolute;
+              right: 0px;
+              bottom: 0px;
+              animation: dotFlashing 1s infinite;
+              font-size: var(--font-size-first);
+
+              @keyframes dotFlashing {
+                0% {
+                  opacity: 0.3
+                }
+
+                50% {
+                  opacity: 1
+                }
+
+                100% {
+                  opacity: 0.3
+                }
+              }
+            }
+          }
+        }
+
+        .talkItemRight {
+          @extend .talkItemLeft;
+          margin-top: .3rem;
+          background-color: #3294FA;
+          border-radius: 6px 0px 6px 6px;
+          color: var(--dark-screen-hover-text, #fff);
+
+        }
+      }
+    }
+
+    // 底部
+    .bottom {
+      width: calc(100% - 2rem);
+      // height: 6.1875rem;
+      padding: .5rem;
+      margin: 0.625rem;
+      border-radius: 6px;
+      background-color: #fff;
+      box-shadow: 0px 0 5px 0px rgba(0, 0, 0, 0.02);
+      gap: 5px;
+
+      >div {
+        cursor: pointer;
+        height: 100%;
+      }
+
+      .uploadFileListArea {
+        width: 100%;
+        gap: 0.5rem;
+
+        >div[class*="MuiTabScrollButton-root"] {
+          width: 1rem;
+        }
+
+        .fileItem {
+          min-width: 13rem;
+          gap: 0.5rem;
+          border: 1px solid var(--border);
+          border-radius: 4px;
+          padding: var(--spacing);
+          position: relative;
+
+          &:hover {
+            .deleteBtn {
+              display: block;
+            }
+          }
+
+          .fileinfo {
+            flex: 1;
+            overflow: hidden;
+            gap: 0.5rem;
+            white-space: break-spaces;
+
+            .fileSize {
+              font-size: var(--font-size-describe);
+              color: var(--text-thirdary);
+              gap: 0.5rem;
+            }
+
+          }
+
+          .deleteBtn {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            display: none;
+            cursor: pointer;
+            z-index: 2;
+          }
+
+          .uploadImg {
+            width: 3rem;
+            height: 100%;
+          }
+        }
+      }
+
+      .leftToolBar {
+        cursor: default;
+        flex: 1;
+        display: flex;
+        width: 100%;
+        gap: .5rem;
+
+        // 模式切换
+        .modeArr {
+          flex: 1;
+          gap: 0.3rem;
+
+          .aiMoreList {
+            overflow: auto;
+            gap: .3rem;
+
+            .item {
+              display: flex;
+              align-items: center;
+              width: -moz-fit-content;
+              width: fit-content;
+              border: 1px solid $border;
+              padding: 0.3rem;
+              height: 2rem;
+              border-radius: 4px;
+              font-size: .875rem;
+              gap: 0.3rem;
+              overflow: hidden;
+              background: #fff;
+              cursor: pointer;
+              position: relative;
+
+              &:hover {
+                background-color: var(--dark-screen-active-bg, #F7F9FC);
+              }
+
+              .itemName {
+                flex: 1;
+              }
+            }
+          }
+
+          .modeBtn {
+            min-width: 5rem;
+            cursor: pointer;
+            max-width: -moz-fit-content;
+            border: 1px solid $border;
+            max-width: 6rem;
+            height: 2rem;
+            font-size: .875rem;
+            border-radius: 4px;
+            padding: 0.3rem;
+            gap: 0.3rem;
+            background: #fff;
+
+            >div {
+              &:first-child {
+                flex: 1;
+              }
+            }
+          }
+
+        }
+
+        // 语音等图标
+        .operateIcon {
+          margin-top: 3px;
+
+          >input {
+            display: none;
+          }
+        }
+      }
+
+      textarea {
+        flex: 1 1;
+        min-height: 5rem;
+        height: 100% !important;
+        width: 100%;
+        font-size: .875rem;
+        border: 0px !important;
+        padding: 0px !important;
+        /* 禁用调整大小并隐藏图标 */
+        resize: none;
+
+        &::placeholder {
+          color: var(--text-thirdary);
+        }
+
+        &::-webkit-resizer {
+          display: none;
+        }
+
+        &:focus-visible {
+          outline: none;
+        }
+      }
+
+      .talkInput {
+        border: none !important;
+
+        &:focus-within {
+          box-shadow: none;
+        }
+      }
+    }
+  }
+
+}
+
+// 流式代码高亮区域
+.aiCodeHeader {
+  width: 100%;
+  background: rgb(30, 30, 30, .8);
+  padding: .5rem;
+  border-bottom: 1px solid #999;
+  margin-bottom: -7px;
+  color: var(--dark-screen-hover-text, #fff);
+
+  .codeArrow {
+    cursor: pointer;
+    margin-right: 10px;
+    transform-origin: 8px
+  }
+
+  .aiCodeCopy {
+    flex: 1;
+    justify-content: flex-end;
+    font-size: .75rem;
+    gap: .5rem;
+
+    >div {
+      cursor: pointer;
+    }
+  }
+}
+
+// 底部上方操作
+.bottomOperate {
+  width: calc(100% - 2rem);
+  padding-bottom: .8rem;
+  margin-top: 1rem;
+  overflow: hidden;
+  gap: 0.3rem;
+
+  .bottomLeft {
+    flex: 1;
+    height: 2rem;
+    overflow: auto;
+
+    // 操作栏
+    .roleDraw {
+      margin-left: .5rem;
+      display: flex;
+      align-items: center;
+      width: fit-content;
+      border: 1px solid var(--border);
+      padding: 0.5rem;
+      height: 2rem;
+      border-radius: 4px;
+      gap: .3rem;
+      overflow: hidden;
+      cursor: pointer;
+      background-color: var(--dark-screen-input-bg, #fff);
+      position: relative;
+
+      &:hover {
+        background-color: var(--dark-screen-input-bg, #F7F9FC);
+      }
+
+      .itemName {
+        flex: 1;
+      }
+    }
+
+    // 左侧更多等
+    .listArea {
+      overflow: auto;
+      gap: .3rem;
+      color: var(--dark-screen-hover-text, #333);
+
+      .item {
+        display: flex;
+        align-items: center;
+        width: fit-content;
+        border: 1px solid var(--border);
+        padding: 0.5rem;
+        height: 2rem;
+        background: var(--dark-screen-input-bg, #fff);
+        border-radius: 4px;
+        gap: .3rem;
+        overflow: hidden;
+        cursor: pointer;
+        position: relative;
+
+        &:hover {
+          background-color: var(--dark-screen-input-bg, #F7F9FC);
+        }
+
+        .itemName {
+          flex: 1;
+        }
+
+
+        .picture {
+          width: .9375rem;
+          height: .9375rem;
+
+          >img {
+            width: 100%;
+            border-radius: 50%;
+            height: 100%;
+          }
+        }
+      }
+    }
+  }
+
+  .bottomRight {
+    overflow: auto;
+    gap: .5rem;
+    color: var(--dark-screen-hover-text, #333);
+
+    .item {
+      display: flex;
+      align-items: center;
+      width: fit-content;
+      background: var(--dark-screen-input-bg, #fff);
+      border: 1px solid var(--border);
+      padding: 0.5rem;
+      height: 2rem;
+      border-radius: 4px;
+      gap: .5rem;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+
+      &:hover {
+        background-color: var(--dark-screen-input-bg, #F7F9FC);
+      }
+
+      .itemName {
+        flex: 1;
+      }
+    }
+  }
+}
+
+
+// 执行步骤区域
+.stepArea {
+  width: 100%;
+  margin: 0.5rem 0;
+  overflow: hidden;
+
+  >div[class*="MuiAccordion-root"] {
+    border-radius: 4px;
+    background: #F3F4F6;
+
+    >div[class*="MuiAccordionSummary-root"] {
+      min-height: 2rem;
+      padding: 0.5rem;
+      height: 2rem;
+      background: #E5E5E5;
+      border-radius: 4px 4px 0 0;
+
+      >div[class*="-MuiAccordionSummary-content"] {
+        margin: 0 !important;
+      }
+    }
+  }
+}
+
+.stepsSummary {
+  width: 100%;
+  height: 100%;
+  justify-content: flex-start;
+
+}
+
+.stepsDetails {
+  padding: 0.8rem !important;
+}
+
+.stepsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.stepper {
+  background: red;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.stepLabelContent {
+  gap: 0.3rem;
+  font-size: .875rem;
+
+  .stepText {
+    color: #333
+  }
+
+  .stepTime {
+    color: #666
+  }
+}
+
+.stepIcon {
+  cursor: pointer;
+}
+
+.stepDetail {
+  flex: 1;
+  background: #FFF7ED;
+  border-left: 2px solid #FB923C;
+  color: #B0734D;
+  padding: var(--spacing);
+  margin-top: 0.8rem;
+  font-size: 0.75rem;
+}
+
+.spinLoadingIcon {
+  animation: spinLoadingIcon 2s infinite; // 引用关键帧动画
+  animation-timing-function: cubic-bezier(0.075, 0.82, 0.165, 1); // 添加动画缓动函数
+}
+
+@keyframes spinLoadingIcon {
+  0% {
+    transform: rotate(0deg)
+  }
+
+  20% {
+    transform: rotate(72deg)
+  }
+
+  40% {
+    transform: rotate(144deg)
+  }
+
+  60% {
+    transform: rotate(216deg)
+  }
+
+  80% {
+    transform: rotate(288deg)
+  }
+
+  100% {
+    transform: rotate(360deg)
+  }
+}
+
+.spinSuccessIcon {
+  border-radius: 50%;
+  padding: 0.3rem;
+  background: #D1FAE5;
+}
+
+.spinErrorIcon {
+  border-radius: 50%;
+  padding: 0.3rem;
+  background: rgba(249, 181, 180);
+}

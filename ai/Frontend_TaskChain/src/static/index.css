@@ -1,0 +1,49 @@
+/* AnimatedEdge 动画样式 */
+.animated-arrow {
+  animation: flow 2s linear infinite;
+}
+.react-flow__attribution{
+  display: none;
+}
+@keyframes flow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    stroke-dashoffset: -30;
+    /* 负值确保正确方向 */
+  }
+}
+
+/* 确保动画在 SVG 中工作 */
+svg .animated-arrow {
+  animation: flow 2s linear infinite;
+}
+
+/* md光标颜色 */
+.CodeMirror-cursor {
+  border-left: 2px solid white !important;
+  /* border-left-color: white !important; */
+  /* 也可只设置颜色 */
+}
+
+.bpmPopoverPopover {
+
+  ul[class*="select_popoverPaper"] {
+    background: #1e293a !important;
+    color: #CFD3DC !important;
+    border-color: #4C4D4F !important;
+
+    li {
+      span[class*="lb-LBCheckboxIcon-box"] {
+        border-color: #4C4D4F !important;
+        background: #1e293a !important;
+      }
+
+      &:hover {
+        background: #4C4D4F !important;
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+        <!ELEMENT configurations (configuration*)>
+        <!ELEMENT configuration (prompt?, rag?)>
+        <!ATTLIST configuration name ID #REQUIRED>
+        <!ATTLIST configuration description CDATA #REQUIRED>
+        <!ATTLIST configuration service CDATA #REQUIRED>
+        <!ATTLIST configuration code CDATA >
+        <!ATTLIST configuration model CDATA >
+        <!ATTLIST configuration parse CDATA >
+        <!ATTLIST configuration chat CDATA >
+        <!ELEMENT prompt (#PCDATA)>
+        <!ELEMENT rag (service+)>
+        <!ELEMENT service (#PCDATA)>

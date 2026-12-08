@@ -1,0 +1,26 @@
+$border: rgba(229, 231, 235, 0.5);
+
+.addNodeControls {
+  width: 100%;
+  height: 100%;
+  max-height: 31.25rem;
+  min-height: 31.25rem;
+  overflow: auto;
+
+  .loading {
+    width: 100%;
+    height: 100%;
+    min-height: 31.25rem;
+  }
+
+  .nodeList {
+    width: 100%;
+
+    .title {
+      font-weight: 400;
+      margin: 0.8rem 0;
+      width: 100%;
+      font-size: var(--font-size-main);
+    }
+  }
+}

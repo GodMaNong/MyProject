@@ -1,0 +1,12 @@
+{
+  "id": "livecloud/server/plugins/product/ai/data/export",
+  "version": "1.0.0-202608031717",
+  "description": "数据导出插件",
+  "dependencies": {
+    "plugins": [
+      {
+        "id": "livecloud/server/core"
+      }
+    ]
+  }
+}

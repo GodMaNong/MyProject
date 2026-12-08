@@ -1,0 +1,12 @@
+{
+  "id": "livecloud/server/plugins/product/toolbar/ai",
+  "version": "1.0.0",
+  "description": "ai顶部操作栏的按钮",
+  "dependencies": {
+    "plugins": [
+      {
+        "id": "livecloud/server/core"
+      }
+    ]
+  }
+}

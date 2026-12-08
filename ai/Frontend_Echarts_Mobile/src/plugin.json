@@ -1,0 +1,12 @@
+{
+  "id": "livecloud/server/plugins/product/ai/mobile/echarts",
+  "version": "1.0.0",
+  "description": "echarts字段控件移动端",
+  "dependencies": {
+    "plugins": [
+      {
+        "id": "livecloud/server/core"
+      }
+    ]
+  }
+}

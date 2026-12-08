@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configurations SYSTEM "http://apexinfo.com.cn/apexinfo/dtd/filter.dtd">
+<configurations>
+    <configuration
+            name="livecloud.server.filter.ai"
+            description="AI验证登录服务"
+            service="com.apexinfo.livecloud.server.plugins.product.ai.filter.AIFilterService"
+    />
+</configurations>

@@ -1,0 +1,3 @@
+ext {
+    description = "民生市政AI" // 创建描述
+}

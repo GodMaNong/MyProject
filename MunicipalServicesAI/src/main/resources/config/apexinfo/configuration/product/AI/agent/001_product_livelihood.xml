@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configurations SYSTEM "http://apexinfo.com.cn/apexinfo/dtd/product/AI/agent.dtd">
+<configurations>
+    <configuration
+            name="livecloud.server.plugins.product.livelihood.appeal.monitor"
+            description="12345数据监控"
+            code="LivelihoodAppealMonitor"
+            service="com.apexinfo.livecloud.server.plugins.product.livelihood.appeal.agent.MonitorAgentService"
+            parse="com.apexinfo.livecloud.server.plugins.product.ai.parse.service.CommonParseContext"
+            chat="false"
+    >
+        <prompt>
+            <![CDATA[按需求回答]]>
+        </prompt>
+    </configuration>
+
+</configurations>

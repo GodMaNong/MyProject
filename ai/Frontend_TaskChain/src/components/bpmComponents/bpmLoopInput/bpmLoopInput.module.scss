@@ -1,0 +1,39 @@
+.root {
+  border-radius: 4px;
+  border: 1px solid #4C4D4F;
+  padding: 0.5rem;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  .toolBar {
+    flex: 1 1;
+    top: calc(var(--spacing) / 2);
+    right: var(--spacing);
+    width: 100%;
+    justify-content: flex-end;
+    display: flex;
+
+    >button {
+      font-size: var(--font-size-main);
+      background: #517cf4;
+      width: var(--btn-width);
+      min-width: 5rem;
+      height: var(--btn-height);
+      color: #E5EAF3;
+      border-radius: 4px;
+      gap: 0.3rem;
+      padding: var(--spacing);
+
+      &:hover {
+        background: rgb(42, 89, 138) !important;
+        border-color: rgb(33, 61, 91);
+        box-shadow: none !important;
+      }
+    }
+  }
+
+  .containerArea{
+    width: 100%;
+  }
+}

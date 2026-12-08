@@ -1,0 +1,12 @@
+{
+  "id": "livecloud/server/plugins/product/ai/table",
+  "version": "1.0.0-202607241150",
+  "description": "AI表格插件",
+  "dependencies": {
+    "plugins": [
+      {
+        "id": "livecloud/server/core"
+      }
+    ]
+  }
+}

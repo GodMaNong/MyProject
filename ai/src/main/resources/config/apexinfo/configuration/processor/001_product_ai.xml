@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configurations SYSTEM "http://apexinfo.com.cn/apexinfo/dtd/processor.dtd">
+<configurations>
+    <configuration
+            name="livecloud.server.plugins.product.ai"
+            description="智能助手"
+            module="ai"
+    >
+        <event name="ui" description="智能助手页面"
+               processor="com.apexinfo.livecloud.server.plugins.product.ai.processor.AIConfigProcessor"
+               pluginId="livecloud.server.plugins.product.ai.fullScreen"/>
+        <event name="popup" description="智能助手弹窗"
+               processor="com.apexinfo.livecloud.server.plugins.product.ai.processor.AIConfigProcessor"
+               pluginId="livecloud.server.plugins.product.ai.base.popup"/>
+        <event name="config" description="获取ai配置"
+               processor="com.apexinfo.livecloud.server.plugins.product.ai.processor.AIConfigProcessor"/>
+        <event name="updateConfig" description="自动配置AI表单"
+               processor="com.apexinfo.livecloud.server.plugins.product.ai.processor.AITableConfigProcessor"/>
+        <event name="exportPage" description="AI导出表单界面"
+               processor="com.apexinfo.livecloud.server.plugins.product.ai.processor.AIExportPageProcessor"/>
+        <event name="export" description="AI导出功能"
+               processor="com.apexinfo.livecloud.server.plugins.product.ai.processor.AITableConfigProcessor"/>
+    </configuration>
+</configurations>

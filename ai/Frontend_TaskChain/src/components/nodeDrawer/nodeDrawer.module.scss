@@ -1,0 +1,125 @@
+.nodeDrawer {
+  width: 60rem;
+  height: 100%;
+  background-color: #20283B;
+  color: #E5EAF3;
+}
+
+.nodeRunDrawer {
+  width: 60rem;
+  height: 100%;
+  background-color: transparent;
+  color: #E5EAF3;
+  position: relative;
+
+  .drawerRunHeader {
+    width: 100%;
+    padding: var(--spacing);
+    overflow: hidden;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    align-items: flex-end;
+    gap: 0;
+    border: none;
+    position: absolute;
+    top: 5px;
+    right: 5px;
+
+    >div {
+      cursor: pointer;
+    }
+  }
+
+  .iframeLoading {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  >iframe {
+    border: none;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.drawerHeader {
+  width: 100%;
+  padding: var(--spacing);
+  overflow: hidden;
+  border-bottom: 1.5px solid #4C4D4F;
+  gap: 0.5rem;
+
+  >div {
+    &:first-child {
+      flex: 1;
+      font-size: var(--font-size-third);
+    }
+
+    &:last-child {
+      cursor: pointer;
+    }
+  }
+}
+
+.drawerContent {
+  flex: 1;
+  width: 100%;
+  overflow: auto;
+  gap: var(--spacing);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .resourceItem {
+    width: 100%;
+    padding: var(--spacing);
+    font-size: var(--font-size-main);
+    border-bottom: 1px solid #4C4D4F;
+    gap: 0.5rem;
+    position: relative;
+  }
+
+  .resourceLabel {
+    width: 4rem;
+  }
+
+  .resourceComponent {
+    flex: 1;
+    width: 100%;
+  }
+}
+
+.drawerFooter {
+  padding: var(--spacing);
+  width: 100%;
+  justify-content: flex-end;
+  gap: 0.5rem;
+
+  >button {
+    height: var(--btn-height);
+    width: var(--btn-width);
+    min-width: 5rem;
+    background: linear-gradient(135deg, #3b82f6, #06b6d4) !important;
+    border-radius: 4px;
+    color: #E5EAF3;
+
+    &:hover {
+      box-shadow: 0 0 15px #3b82f680
+    }
+
+    &:first-child {
+      border: 1px solid #d9d9d9;
+      background: transparent !important;
+
+      &:hover {
+        border-color: rgb(33, 61, 91);
+        color: #517cf4;
+        box-shadow: none !important;
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+.fileItem {
+  width: 13rem;
+  gap: 0.5rem;
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: var(--border-radius);
+  padding: var(--spacing);
+  position: relative;
+  color: var(--text-primary);
+
+  .fileinfo {
+    flex: 1;
+    overflow: hidden;
+    gap: 0.5rem;
+    
+    .fileSize {
+      color: var(--text-thirdary);
+      font-size: var(--font-size-describe);
+      gap: 0.5rem;
+    }
+
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+        <!ELEMENT configurations (configuration*)>
+        <!ELEMENT configuration ()>
+        <!ATTLIST configuration name ID #REQUIRED>
+        <!ATTLIST configuration description CDATA #REQUIRED>
+        <!ATTLIST configuration operate CDATA #REQUIRED>
+        <!ATTLIST configuration service CDATA #REQUIRED>

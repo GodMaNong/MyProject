@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configurations>
+    <configuration
+            name="livecloud.server.plugins.product.unify.api.aiCommon.register"
+            description="AI智能体"
+            module="aiCommon">
+        <event name="buildKnowledge" description="构建知识库"
+               processor="com.apexinfo.livecloud.server.plugins.product.ai.knowledge.KnowledgeProcessor"
+               model="com.apexinfo.livecloud.server.plugins.product.ai.knowledge.model.KnowledgeConfig"/>
+    </configuration>
+</configurations>

@@ -1,0 +1,12 @@
+{
+  "id": "livecloud/server/plugins/product/ai/base/popup",
+  "version": "1.0.0-202607150955",
+  "description": "ai弹窗插件",
+  "dependencies": {
+    "plugins": [
+      {
+        "id": "livecloud/server/core"
+      }
+    ]
+  }
+}

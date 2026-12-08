@@ -1,0 +1,23 @@
+plugins {
+	id "com.github.node-gradle.node" version "3.5.0"
+}
+
+node {
+ 	download = true
+ 	version = "20.19.0"
+}
+
+// 删除build文件夹
+task delBuild(type: Exec) {
+    if (System.getProperty('os.name').toLowerCase(Locale.ROOT).contains('windows')) {
+        commandLine 'cmd', '/c', 'rmdir /q /s build'
+    } else {
+        commandLine 'sh', '-c', 'rm -rf build'
+    }
+}
+
+task buildJS( type: NpmTask, dependsOn: 'npmInstall' ) {
+    args = ['run', 'build']
+}
+
+buildJS.dependsOn(delBuild)

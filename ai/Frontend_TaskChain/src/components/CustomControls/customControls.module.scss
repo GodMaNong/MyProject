@@ -1,0 +1,74 @@
+$border: #4C4D4F;
+$hoverBtnBg: #5071ff;
+$Bg: #5071ff;
+
+// 自定义控件样式
+.customControls {
+  position: absolute;
+  bottom: 20px;
+  right: 30%;
+  z-index: 10;
+  display: flex;
+  background: #1E293A;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  // border: 1px solid $border;
+  border-radius: 4px;
+
+  >button {
+    &:first-child {
+      border-radius: 4px 0px 0px 4px;
+    }
+
+    &:last-child {
+      border-right: 1px solid $border;
+      border-radius: 0px 4px 4px 0px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    bottom: 10px;
+    right: 10px;
+  }
+}
+
+
+.controlBtn {
+  min-width: 5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0.8rem;
+  font-size: var(--font-size-main);
+  transition: all 0.2s ease;
+  color: #fff;
+  gap: 0.5rem;
+  border: 1px solid $border;
+  border-right: none;
+
+  >input {
+    height: 100%;
+    display: none;
+    width: 100%;
+  }
+
+  &:hover {
+    background: $hoverBtnBg;
+  }
+}
+
+// 提示框样式
+.customTooltip {
+  background-color: #1E293A !important;
+  padding: var(--spacing) !important;
+  max-width: 31.25rem !important;
+  min-width: 31.25rem !important;
+  overflow: hidden;
+  // max-height: 38rem !important;
+}
+
+.customTooltipArrow {
+  color: #1E293A !important;
+}

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configurations SYSTEM "http://apexinfo.com.cn/apexinfo/dtd/component.dtd">
+<configurations>
+    <configuration
+            name="livecloud.server.plugins.product.ai"
+            description="AI"
+            group="产品基础组件"
+            service="com.apexinfo.livecloud.server.plugins.product.ai.AIComponentService"
+            pluginId="livecloud/server/plugins/product/ai"
+            mobileId="livecloud/server/plugins/product/ai/mobile"
+            pluginType="livecloud.welcome"
+            pluginName="ai"
+    >
+        <property name="i18n">
+            <value>apexinfo.i18n.product.ai.page</value>
+        </property>
+    </configuration>
+    <configuration
+            name="livecloud.server.plugins.product.ai.agent"
+            description="AI智能体注册"
+            group="产品基础组件"
+            service="com.apexinfo.livecloud.server.plugins.product.ai.agent.AIRegisterService"
+            parent="livecloud.server.plugins.product.ai"
+    />
+    <configuration
+            name="livecloud.server.plugins.product.ai.prompt"
+            description="AI提示词注册"
+            group="产品基础组件"
+            service="com.apexinfo.livecloud.server.plugins.product.ai.prompt.AIPromptService"
+            parent="livecloud.server.plugins.product.ai"
+    />
+    <configuration
+            name="livecloud.server.plugins.product.ai.processor"
+            description="AI处理器注册"
+            group="产品基础组件"
+            service="com.apexinfo.livecloud.server.plugins.product.ai.server.AIProcessRegisterService"
+            parent="livecloud.server.plugins.product.ai"
+    />
+    <configuration
+            name="livecloud.server.plugins.product.toolbar.ai"
+            description="AI工具栏"
+            group="产品基础组件"
+            service="com.apexinfo.livecloud.server.plugins.product.ai.AIComponentService"
+            pluginId="livecloud/server/plugins/product/toolbar/ai"
+            mobileId="livecloud/server/plugins/product/toolbar/ai/mobile"
+    >
+        <property name="i18n">
+            <value>apexinfo.i18n.product.ai.page</value>
+        </property>
+    </configuration>
+    <configuration
+            name="livecloud.server.plugins.product.ai.fullScreen"
+            description="AI全屏界面"
+            group="产品基础组件"
+            service="com.apexinfo.livecloud.server.plugins.product.ai.AIComponentService"
+            pluginId="livecloud/server/plugins/product/ai/full"
+            mobileId="livecloud/server/plugins/product/ai/full/mobile"
+    >
+        <property name="i18n">
+            <value>apexinfo.i18n.product.ai.page</value>
+        </property>
+    </configuration>
+    <configuration
+            name="livecloud.server.plugins.product.ai.base.popup"
+            description="AI弹框页面"
+            group="产品基础组件"
+            service="com.apexinfo.livecloud.server.plugins.product.ai.AIComponentService"
+            pluginId="livecloud/server/plugins/product/ai/base/popup"
+            mobileId="livecloud/server/plugins/product/ai/base/popup/mobile"
+    >
+        <property name="i18n">
+            <value>apexinfo.i18n.product.ai.page</value>
+        </property>
+    </configuration>
+    <configuration
+            name="livecloud.server.plugins.product.ai.echarts"
+            description="AI echarts插件注册"
+            group="产品基础组件"
+            service="com.apexinfo.livecloud.server.plugins.product.ai.AIComponentService"
+            pluginId="livecloud/server/plugins/product/ai/echarts"
+            mobileId="livecloud/server/plugins/product/ai/mobile/echarts"
+            parent="livecloud.server.plugins.product.ai"
+            pluginName="ai.echarts"
+    >
+        <property name="i18n">
+            <value>apexinfo.i18n.product.ai.page</value>
+        </property>
+    </configuration>
+    <configuration
+            name="livecloud.server.plugins.product.ai.table"
+            description="AI表格插件注册"
+            group="产品基础组件"
+            service="com.apexinfo.livecloud.server.plugins.product.ai.AIComponentService"
+            pluginId="livecloud/server/plugins/product/ai/table"
+            mobileId="livecloud/server/plugins/product/ai/mobile/table"
+            parent="livecloud.server.plugins.product.ai"
+            pluginName="ai.table"
+    >
+        <property name="i18n">
+            <value>apexinfo.i18n.product.ai.page</value>
+        </property>
+    </configuration>
+    <configuration
+            name="livecloud.server.plugins.product.ai.select"
+            description="AI提问插件注册"
+            group="产品基础组件"
+            service="com.apexinfo.livecloud.server.plugins.product.ai.AIComponentService"
+            pluginId="livecloud/server/plugins/product/ai/select"
+            mobileId="livecloud/server/plugins/product/ai/mobile/select"
+            parent="livecloud.server.plugins.product.ai"
+            pluginName="ai.select"
+    >
+        <property name="i18n">
+            <value>apexinfo.i18n.product.ai.page</value>
+        </property>
+    </configuration>
+    <configuration
+            name="livecloud.server.plugins.product.ai.data.export"
+            description="AI提问插件注册"
+            group="产品基础组件"
+            service="com.apexinfo.livecloud.server.plugins.product.ai.AIComponentService"
+            pluginId="livecloud/server/plugins/product/ai/data/export"
+            mobileId="livecloud/server/plugins/product/ai/mobile/data/export"
+            parent="livecloud.server.plugins.product.ai"
+            pluginName="ai.data.export"
+    >
+        <property name="i18n">
+            <value>apexinfo.i18n.product.ai.page</value>
+        </property>
+    </configuration>
+</configurations>

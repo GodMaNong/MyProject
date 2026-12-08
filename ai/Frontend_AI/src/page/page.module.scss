@@ -1,0 +1,1180 @@
+// 加载echarts
+.loadingEcharts {
+  color: var(--text-thirdary);
+  gap: .3rem;
+
+  >div {
+    width: 1.5rem !important;
+  }
+}
+
+// 在样式文件中添加
+.think {
+  transition: 'height 0.3s ease-in-out';
+  // color: var(--dark-screen-hover-text, #333);
+
+  &::-webkit-scrollbar {
+    width: 0px !important;
+  }
+
+  .thinkInfo {
+    overflow: hidden;
+    white-space: pre-wrap;
+
+    div {
+      position: relative;
+      padding: 8px 8px;
+      height: auto;
+      display: block;
+      color: var(--dark-screen-hover-text, #999);
+      border-left: 1.5px solid var(--border);
+      // 新增文字样式
+      line-height: 1.6;
+      font-family: 'Menlo', 'Consolas', monospace; // 等宽字体更适合技术内容
+    }
+
+  }
+
+  // 展开前的最大高度
+  .thinkInfoHidden {
+    @extend.thinkInfo;
+    max-height: 46px;
+    position: relative;
+    margin-bottom: .5rem;
+    white-space: pre-wrap;
+
+    &::after {
+      position: absolute;
+      content: "...";
+      bottom: 0px;
+      right: 1px;
+      font-size: var(--font-size-main);
+      color: #999;
+    }
+  }
+}
+
+// 行模板里的样式
+
+
+.root {
+  position: fixed;
+  z-index: 1209;
+  width: fit-content !important;
+  height: fit-content !important;
+
+  .logo {
+    width: 3rem;
+    height: 3rem;
+    position: relative;
+    cursor: grabbing;
+  }
+}
+
+.aiDrawArea {
+  // z-index: 1200 !important;
+  width: fit-content;
+  right: 0px;
+  top: 0px;
+  transition: width 0.3s ease-in-out;
+
+  >div[class*="lb-MuiBackdrop-root"] {
+    background-color: transparent;
+  }
+
+  // 面板盒子
+  .panelBox {
+    // width: 57.875rem;
+    height: 100vh;
+    color: var(--dark-screen-hover-text, #333);
+    background-size: 100% 100% !important;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    right: 0px;
+    top: 0px;
+
+    // 拖拽手柄
+    .resizeHandle {
+      position: absolute;
+      left: -3px;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      cursor: col-resize;
+      z-index: 100;
+
+      &:hover {
+        background: rgba(var(--primary-main), 0.1);
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 2px;
+        top: 50%;
+        height: 40px;
+        width: 2px;
+        transform: translateY(-50%);
+      }
+    }
+
+    // 头部
+    .head {
+      width: 100%;
+      height: 3.5rem;
+      padding: 1rem;
+      justify-content: flex-end;
+
+
+      >button {
+        margin-Left: 8px;
+        margin-top: -0.2rem;
+
+        &:last-child {
+          margin-top: -0.1rem;
+        }
+      }
+
+      >div {
+        cursor: pointer;
+      }
+    }
+
+    .headColorMode {
+      @extend.head;
+      position: absolute;
+      top: 0;
+    }
+
+
+    // 对话区域
+    .contentColor {
+      justify-content: flex-start;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      >div {
+        max-width: 900px !important;
+      }
+    }
+
+    .contentColorModal {
+      @extend.contentColor;
+
+      >div {
+        max-width: 50% !important;
+      }
+    }
+
+    .popup {
+      @extend.contentColor;
+
+      >div {
+        max-width: 80% !important;
+      }
+    }
+
+    .content {
+      flex: 1;
+      width: 100%;
+      overflow: auto;
+      padding: 1rem 0px;
+
+      &::-webkit-scrollbar {
+        width: 0.5rem;
+      }
+
+      .talkItem {
+        width: 100%;
+        min-width: 100%;
+        padding: 0px 1rem;
+
+        .userLogoLeft {
+          width: 100%;
+          display: flex;
+
+          // 思考和展开行
+          .thinkHead {
+            margin-left: .8rem;
+            margin-top: .3rem;
+            background: var(--dark-screen-input-bg, #fff);
+            padding: .3rem .8rem;
+            width: fit-content;
+            height: 2rem;
+            gap: .5rem;
+
+            .thinkTitle {
+              width: fit-content;
+
+              .loading {
+                position: relative;
+                width: 6rem;
+
+                &::after {
+                  content: '...';
+                  position: absolute;
+                  right: 0px;
+                  bottom: 0px;
+                  animation: dotFlashing 1s infinite;
+                  font-size: var(--font-size-first);
+
+                  @keyframes dotFlashing {
+                    0% {
+                      opacity: 0.3
+                    }
+
+                    50% {
+                      opacity: 1
+                    }
+
+                    100% {
+                      opacity: 0.3
+                    }
+                  }
+                }
+              }
+            }
+
+            .showMore {
+              cursor: pointer;
+              display: flex;
+              // justify-content: flex-end;
+              align-items: center;
+              font-size: var(--font-size-main);
+            }
+          }
+
+          >img {
+            width: 2.5625rem;
+            height: 2.5625rem;
+            border-radius: 50%;
+          }
+
+          .spinLoading {
+            width: 20px;
+            height: 2.5rem;
+            margin-left: 0.5rem;
+            display: flex;
+            align-items: center;
+
+            // >div {
+            //   width: 20px !important;
+            //   height: 20px !important;
+
+            //   >svg {
+            //     width: 20px !important;
+            //     height: 20px !important;
+            //   }
+            // }
+          }
+        }
+
+        .userLogoRight {
+          @extend .userLogoLeft;
+          justify-content: flex-end;
+          margin-top: 0.3rem;
+        }
+
+        .infoBoxLeft {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+        }
+
+        .infoBoxRight {
+          @extend .infoBoxLeft;
+          align-items: flex-end;
+        }
+
+        .talkItemLeft {
+          // width: fit-content;
+          max-width: 100%;
+          margin-bottom: .5rem;
+          height: fit-content;
+          border-radius: 0px 6px 6px 6px;
+          // padding: .5rem;
+          font-size: var(--font-size-main);
+          box-shadow: 0px 4px 14px 0px rgba(0, 0, 0, 0.05);
+          background-color: var(--dark-screen-input-bg, #fff);
+          margin-top: .15rem;
+          color: var(--dark-screen-hover-text, #333);
+          line-height: 1.6rem;
+
+          .currentTalkProgress {
+            padding: .3rem 0;
+            color: var(--text-thirdary);
+          }
+
+          // 表单加载中的样式
+          .htmlArea {
+            width: 100%;
+
+            .formLoading {
+              position: relative;
+              width: 100%;
+
+              &::after {
+                content: '...';
+                position: absolute;
+                left: 5rem;
+                bottom: 0px;
+                animation: dotFlashing 1s infinite;
+                font-size: var(--font-size-first);
+
+                @keyframes dotFlashing {
+                  0% {
+                    opacity: 0.3
+                  }
+
+                  50% {
+                    opacity: 1
+                  }
+
+                  100% {
+                    opacity: 0.3
+                  }
+                }
+              }
+            }
+
+            >div {
+              >div[class*="livecloud-ai-template"] {
+                margin-left: 5px
+              }
+            }
+
+            >div[class*="livecloud-ai-template"] {
+              margin-left: 5px
+            }
+          }
+
+        }
+
+        .talkItemRight {
+          @extend .talkItemLeft;
+          color: var(--dark-screen-hover-text, #fff) !important;
+          margin-top: .3rem;
+          background-color: #3294FA;
+          border-radius: 6px 0px 6px 6px;
+
+        }
+      }
+    }
+
+    .bottomArea {
+      width: 100%;
+    }
+
+    // 底部上方操作
+    .bottomOperate {
+      width: calc(100% - 2rem);
+      padding-bottom: .8rem;
+      margin-top: 1rem;
+
+      .bottomLeft {
+        flex: 1;
+        height: 2rem;
+
+        // 操作栏
+        .roleDraw {
+          margin-left: .5rem;
+          display: flex;
+          align-items: center;
+          width: fit-content;
+          border: 1px solid var(--border);
+          padding: 0.5rem;
+          height: 2rem;
+          border-radius: 4px;
+          gap: .5rem;
+          overflow: hidden;
+          cursor: pointer;
+          background-color: var(--dark-screen-input-bg, #F8F9FF);
+          position: relative;
+
+          &:hover {
+            background-color: var(--dark-screen-input-bg, #F7F9FC);
+          }
+
+          .itemName {
+            flex: 1;
+          }
+        }
+
+        // 左侧更多等
+        .listArea {
+          overflow: auto;
+          gap: .5rem;
+          color: var(--dark-screen-hover-text, #333);
+
+          .item {
+            display: flex;
+            align-items: center;
+            width: fit-content;
+            border: 1px solid var(--border);
+            padding: 0.5rem;
+            height: 2rem;
+            background: var(--dark-screen-input-bg, #fff);
+            border-radius: 4px;
+            gap: .5rem;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+
+            &:hover {
+              background-color: var(--dark-screen-input-bg, #F7F9FC);
+            }
+
+            .itemName {
+              flex: 1;
+            }
+
+
+            .picture {
+              width: .9375rem;
+              height: .9375rem;
+
+              >img {
+                width: 100%;
+                border-radius: 50%;
+                height: 100%;
+              }
+            }
+          }
+
+          .roleDraw {
+            margin-left: .5rem;
+            display: flex;
+            align-items: center;
+            width: fit-content;
+            border: 1px solid var(--border);
+            padding: 0.5rem;
+            height: 2rem;
+            border-radius: 4px;
+            gap: .5rem;
+            overflow: hidden;
+            cursor: pointer;
+            background-color: var(--dark-screen-input-bg, #fff);
+            position: relative;
+
+            &:hover {
+              background-color: var(--dark-screen-input-bg, #F7F9FC);
+            }
+
+            .itemName {
+              flex: 1;
+            }
+          }
+        }
+      }
+
+      .bottomRight {
+        overflow: auto;
+        gap: .5rem;
+        color: var(--dark-screen-hover-text, #333);
+
+        .item {
+          display: flex;
+          align-items: center;
+          width: fit-content;
+          background: var(--dark-screen-input-bg, #fff);
+          border: 1px solid var(--border);
+          padding: 0.5rem;
+          height: 2rem;
+          border-radius: 4px;
+          gap: .5rem;
+          overflow: hidden;
+          cursor: pointer;
+          position: relative;
+
+          &:hover {
+            background-color: var(--dark-screen-input-bg, #F7F9FC);
+          }
+
+          .itemName {
+            flex: 1;
+          }
+        }
+      }
+
+      .hideToolBar {
+        height: 2rem;
+        width: fit-content;
+        padding: 0.5rem;
+        box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.1);
+        border-radius: 50%;
+        min-width: 2rem;
+        margin-left: 0.5rem;
+        cursor: pointer;
+        background: #fff;
+        justify-content: center;
+      }
+
+      .toolBar {
+        width: fit-content;
+        height: 2rem;
+        padding: 0 0.5rem;
+        box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.1);
+        border-radius: 20px;
+        margin-left: 0.5rem;
+        background: #fff;
+
+        .hideToolBarIcon {
+          position: relative;
+
+          &::before {
+            content: " ";
+            position: absolute;
+            top: 6px;
+            left: 0;
+            width: 1px;
+            bottom: 6px;
+            height: calc(100% - 12px);
+            background-color: var(--border);
+          }
+        }
+
+        >div {
+          cursor: pointer;
+          padding: 0.5rem;
+        }
+      }
+    }
+
+    // 底部
+    .bottom {
+      width: calc(100% - 2rem);
+      min-height: 7rem;
+      padding: .8rem;
+      margin: 1rem;
+      margin-top: 0px;
+      border-radius: 20px;
+      background-color: var(--dark-screen-default-bg, #fff);
+      box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.1);
+      border: 2px solid #027CFB;
+      gap: 5px;
+
+
+      >div {
+        cursor: pointer;
+        height: 100%;
+      }
+
+      .currentChoseRole {
+        background: #F8F9FF;
+        padding: 0.3rem 0.5rem;
+        border-radius: 5px 5px 5px 5px;
+        gap: 0.5rem;
+
+        >span {
+          font-style: normal;
+          text-transform: none;
+          background: linear-gradient(357deg, #536DF8 0%, #C237FF 50%, #F7519D 100%);
+          background-clip: text;
+          -webkit-background-clip: text;
+          /* 兼容 Safari/Chrome */
+          color: transparent;
+        }
+      }
+
+      .uploadFileListArea {
+        width: 100%;
+        gap: 0.5rem;
+
+        >div[class*="lb-MuiTabs-scrollButtonsDesktop"] {
+          width: 1rem;
+        }
+
+        >div {
+          >div[class*="lb-MuiTabs-flexContainer"] {
+            padding: 2px 0;
+          }
+        }
+
+        .fileItem {
+          width: 13rem;
+          gap: 0.5rem;
+          border: 1px solid var(--border);
+          border-radius: var(--border-radius);
+          padding: var(--spacing);
+          position: relative;
+
+          &:hover {
+            .deleteBtn {
+              display: block;
+            }
+          }
+
+          .fileinfo {
+            flex: 1;
+            overflow: hidden;
+            gap: 0.5rem;
+
+            .fileSize {
+              font-size: var(--font-size-describe);
+              color: var(--text-thirdary);
+              gap: 0.5rem;
+            }
+
+          }
+
+          .deleteBtn {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            display: none;
+            cursor: pointer;
+            z-index: 2;
+          }
+
+          .uploadImg {
+            width: 28px;
+            height: 34px;
+          }
+        }
+      }
+
+      .leftToolBar {
+        cursor: default;
+        // flex: 1;
+        height: 40%;
+        display: flex;
+        width: 100%;
+        gap: .5rem;
+
+        // 禁用图标
+        .disabledOperateIcon {
+          @extend .operateIcon;
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+
+        .disabledOperateIconStart {
+          @extend .operateIconStart;
+          opacity: 0.5;
+          cursor: not-allowed !important;
+        }
+
+        .disabledOperateIconStop {
+          @extend .operateIconStop;
+          opacity: 0.5;
+          cursor: not-allowed !important;
+        }
+
+        .operateIconStart {
+          width: 2.3rem;
+          height: 2.3rem;
+          border-radius: 50%;
+          cursor: pointer;
+          background: linear-gradient(150deg, #3F6CF7 0%, #7C71FA 100%);
+        }
+
+        .operateIconStop {
+          border-radius: 50%;
+          width: 2.3rem;
+          height: 2.3rem;
+          cursor: pointer;
+          background-color: rgba(153, 153, 153, 0.3);
+        }
+
+        // 模式切换
+        .modeArr {
+          flex: 1;
+          gap: .5rem;
+          color: var(--dark-screen-hover-text, #333);
+
+          .aiMoreList {
+            overflow: auto;
+            gap: .5rem;
+
+            .item {
+              display: flex;
+              align-items: center;
+              width: fit-content;
+              border: 1px solid var(--border);
+              padding: 0.5rem;
+              height: 2rem;
+              border-radius: 4px;
+              gap: .5rem;
+              overflow: hidden;
+              background: var(--dark-screen-input-bg, #fff);
+              cursor: pointer;
+              position: relative;
+
+              &:hover {
+                background-color: var(--dark-screen-input-bg, #F7F9FC);
+              }
+
+              .itemName {
+                flex: 1;
+              }
+            }
+          }
+
+          .modeBtn {
+            min-width: 7rem;
+            cursor: pointer;
+            max-width: -moz-fit-content;
+            border: 1px solid var(--border);
+            max-width: fit-content;
+            height: 2rem;
+            border-radius: 4px;
+            padding: 0.5rem;
+            grid-gap: 0.4rem;
+            gap: 0.4rem;
+            background: var(--dark-screen-input-bg, #fff);
+            //  box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.1);
+
+            >div {
+              &:first-child {
+                flex: 1;
+              }
+            }
+          }
+
+        }
+
+        // 语音等图标
+        .operateIcon {
+          margin-top: 3px;
+          cursor: pointer;
+          padding: 0.3rem;
+
+          >input {
+            display: none;
+          }
+        }
+      }
+
+      textarea {
+        flex: 1;
+        min-height: 5rem;
+        height: 100% !important;
+        border: 0px !important;
+        padding: 0px !important;
+        /* 禁用调整大小并隐藏图标 */
+        resize: none;
+        background-color: transparent;
+        color: var(--dark-screen-hover-text, #333);
+
+        &::placeholder {
+          color: var(--dark-screen-hover-text, #999);
+        }
+
+        &::-webkit-resizer {
+          display: none;
+        }
+
+        &:focus-visible {
+          outline: none;
+        }
+      }
+
+      .talkInput {
+        border: none !important;
+
+        &:focus-within {
+          box-shadow: none;
+        }
+      }
+    }
+  }
+
+}
+
+// 流式代码高亮区域
+.aiCodeHeader {
+  width: 100%;
+  background: rgb(30, 30, 30, .8);
+  padding: .5rem;
+  border-bottom: 1px solid #999;
+  margin-bottom: -7px;
+  color: var(--dark-screen-hover-text, #fff);
+  gap: 0.5rem;
+
+  .codeArrow {
+    cursor: pointer;
+    gap: .5rem;
+    flex: 1;
+    margin-right: 10px;
+    transform-origin: 8px
+  }
+
+  .aiCodeCopy {
+    // flex: 1;
+    justify-content: flex-end;
+    font-size: .75rem;
+    gap: .5rem;
+
+    >div {
+      cursor: pointer;
+    }
+  }
+}
+
+// 发起会话后对话列表的显示位置
+.fileList {
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.3rem;
+
+}
+
+
+// 执行步骤区域
+.stepArea {
+  width: 100%;
+  margin: 0.5rem 0;
+  overflow: hidden;
+
+  >div[class*="lb-MuiAccordion-root"] {
+    border-radius: var(--border-radius);
+    background: #F3F4F6;
+
+    >div[class*="lb-MuiAccordionSummary-root"] {
+      min-height: 2rem;
+      padding: 0.5rem;
+      height: 2rem;
+      background: #E5E5E5;
+      border-radius: var(--border-radius) var(--border-radius) 0 0;
+
+      >div[class*="lb-MuiAccordionSummary-content"] {
+        margin: 0 !important;
+      }
+    }
+  }
+}
+
+.stepsSummary {
+  width: 100%;
+  height: 100%;
+  justify-content: flex-start;
+
+}
+
+.stepsDetails {
+  padding: 0.8rem !important;
+}
+
+.stepsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.stepper {
+  background: red;
+  background: transparent !important;
+  padding: 0 !important;
+
+  >div[class*="lb-MuiStep-vertical"] {
+    >span[class*="lb-MuiStepLabel-root"] {
+      >span[class*="lb-MuiStepLabel-iconContainer"] {
+        padding-right: 2px !important;
+      }
+    }
+
+    >div[class*="lb-MuiStepContent-root"] {
+      margin-left: 9px !important;
+    }
+  }
+
+  >div[class*="lb-MuiStepConnector-vertical"] {
+    padding: 0px !important;
+    margin-left: 9px !important;
+
+    >span[class*="lb-MuiStepConnector-lineVertical"] {
+      min-height: 12px !important;
+    }
+  }
+}
+
+.stepLabelContent {
+  gap: 0.3rem;
+  font-size: var(--font-size-main);
+
+  .stepText {
+    color: var(--text-primary)
+  }
+
+  .stepTimeContainer {
+    gap: 0.3rem;
+    min-width: 5rem;
+
+    .stepIcon {
+      cursor: pointer;
+    }
+
+    .stepTime {
+      color: var(--text-secondary)
+    }
+  }
+}
+
+
+.stepDetail {
+  flex: 1;
+  background: #FFF7ED;
+  border-left: 2px solid #FB923C;
+  color: #B0734D;
+  padding: var(--spacing);
+  margin-top: 0.8rem;
+  font-size: 0.75rem;
+}
+
+.spinLoadingIcon {
+  animation: spinLoadingIcon 2s infinite; // 引用关键帧动画
+  animation-timing-function: cubic-bezier(0.075, 0.82, 0.165, 1); // 添加动画缓动函数
+}
+
+@keyframes spinLoadingIcon {
+  0% {
+    transform: rotate(0deg)
+  }
+
+  20% {
+    transform: rotate(72deg)
+  }
+
+  40% {
+    transform: rotate(144deg)
+  }
+
+  60% {
+    transform: rotate(216deg)
+  }
+
+  80% {
+    transform: rotate(288deg)
+  }
+
+  100% {
+    transform: rotate(360deg)
+  }
+}
+
+.spinSuccessIcon {
+  border-radius: 50%;
+  padding: 0.2rem;
+  background: #D1FAE5;
+}
+
+.spinErrorIcon {
+  border-radius: 50%;
+  padding: 0.3rem;
+  background: rgba(249, 181, 180);
+}
+
+.stepTreeContainer {
+  padding: 0.5rem 0;
+}
+
+.stepTreeNode {
+  display: flex;
+  position: relative;
+  padding: 0.25rem 0;
+
+  &:last-child {
+    .stepLineDown {
+      display: none;
+    }
+  }
+}
+
+.stepTimeline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 28px;
+  flex-shrink: 0;
+  position: relative;
+  margin-right: 0.5rem;
+}
+
+.stepLine {
+  position: absolute;
+  top: -0.75rem;
+  left: 50%;
+  width: 2px;
+  height: 0.75rem;
+  background-color: #e0e0e0;
+  transform: translateX(-50%);
+}
+
+.stepLineDown {
+  position: absolute;
+  bottom: -0.75rem;
+  left: 50%;
+  width: 2px;
+  height: 0.75rem;
+  background-color: #e0e0e0;
+  transform: translateX(-50%);
+}
+
+.stepIconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  background: var(--dark-screen-default-bg, #fff);
+  border-radius: 50%;
+  z-index: 1;
+  position: relative;
+}
+
+.stepContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.stepLabelContent {
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  min-height: 24px;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+  }
+}
+
+.stepText {
+  flex: 1;
+  font-size: 0.875rem;
+  color: var(--text-primary, #333);
+  word-break: break-word;
+}
+
+.stepTime {
+  font-size: 0.75rem;
+  color: var(--text-secondary, #999);
+  white-space: nowrap;
+  padding-left: 0.5rem;
+  flex-shrink: 0;
+}
+
+.stepDetail {
+  font-size: 0.8125rem;
+  color: var(--text-secondary, #666);
+  padding: 0.25rem 0.5rem 0.25rem 0;
+  word-break: break-word;
+  white-space: pre-wrap;
+  margin-left: 0.5rem;
+  border-left: 2px solid #f0f0f0;
+  padding-left: 0.75rem;
+}
+
+.stepChildren {
+  margin-top: 0.25rem;
+}
+
+.stepIcon {
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+//炫彩模式默认页面的更多弹窗
+.PopoverItem {
+  display: flex;
+  align-items: center;
+  width: -moz-fit-content;
+  width: 100%;
+  border-bottom: 1px solid var(--border);
+  padding: 0.5rem;
+  height: 2rem;
+  border-radius: 4px;
+  grid-gap: 0.5rem;
+  gap: 0.5rem;
+  background: var(--dark-screen-input-bg, #fff);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--dark-screen-input-bg, #F7F9FC);
+  }
+
+  .itemName {
+    flex: 1;
+  }
+
+  .picture {
+    width: .9375rem;
+    height: .9375rem;
+
+    >img {
+      width: 100%;
+      border-radius: 50%;
+      height: 100%;
+    }
+  }
+}
+
+// 炫彩模式下首页的标题
+.contentColorTitle {
+  width: 900px;
+  margin-bottom: 2.5rem;
+  gap: 0.8rem;
+  font-size: var(--font-size-first);
+  font-weight: bold;
+
+  >img {
+    width: 2.875rem;
+    height: 2.875rem;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #B8D2F7;
+  }
+}
+
+// 炫彩模式下首页的菜单
+.contentColorMenu {
+  padding: calc(2 * var(--spacing));
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  gap: 0.8rem;
+  z-index: 1;
+
+  .menuTitle {
+    position: relative;
+    padding-right: var(--spacing);
+    font-size: var(--font-size-first);
+    font-style: normal;
+    text-transform: none;
+    background: linear-gradient(357deg, #536DF8 0%, #C237FF 50%, #F7519D 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    &::after {
+      content: ' ';
+      position: absolute;
+      top: 0.35rem;
+      bottom: 0.25rem;
+      right: 0;
+      width: 1.5px;
+      height: calc(100% - 0.5rem);
+      background: var(--border);
+    }
+  }
+
+  >div {
+    cursor: pointer;
+
+    &:first-child {
+      cursor: default;
+    }
+  }
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configurations>
+    <configuration
+            name="LivelihoodAppealData"
+            title="查询民生述求数据"
+            description="民生述求数据"
+            service="com.apexinfo.livecloud.server.plugins.product.livelihood.appeal.mcp.service.McpAppealDataService"
+            inputProcess="com.apexinfo.livecloud.server.plugins.product.livelihood.appeal.mcp.service.McpAppealDataInputService"
+    >
+    </configuration>
+</configurations>

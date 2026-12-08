@@ -1,0 +1,37 @@
+plugins {
+    id 'java'
+    id 'idea' /* 同上  让Gradle自动生成Intellij的项目文件*/
+    id "eclipse"
+    id 'maven'
+    id 'maven-publish'
+}
+
+group 'com.apexinfo.livecloud.server.plugins.product'
+version '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.7.0'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.7.0'
+    implementation("com.apexinfo.livecloud.server.plugins.product:UIScheme:1.0.0")
+    compileOnly 'com.apexinfo.livecloud.server.plugins.product:VisualDesign:1.0.0'
+    implementation("com.apexinfo.livecloud.server.plugins.product:Search:1.0.0")
+
+    implementation fileTree(dir: 'ThirdpartyLib', include: '*.jar')
+
+    implementation 'com.apexinfo.livecloud.server.plugins.product:UnifyApi:1.0.0'
+    implementation 'com.apexinfo.livecloud.server.plugins.product:UnifyConfig:1.0.0'
+    implementation 'com.apexinfo.livecloud.server.plugins.product:OnlinePreview:1.0.0'
+    implementation 'com.apexinfo.livecloud.server.plugins.product:AI:1.0.0'
+    implementation 'com.apexinfo.livecloud.server.plugins.product:Mcp:1.0.0'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+
+apply from: 'task.gradle'

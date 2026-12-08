@@ -1,0 +1,12 @@
+{
+  "id": "livecloud/server/plugins/product/ai/full",
+  "version": "1.0.0-202504111920",
+  "description": "ai全屏界面",
+  "dependencies": {
+    "plugins": [
+      {
+        "id": "livecloud/server/core"
+      }
+    ]
+  }
+}

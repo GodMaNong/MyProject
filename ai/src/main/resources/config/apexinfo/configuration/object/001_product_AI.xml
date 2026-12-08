@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configurations SYSTEM "http://apexinfo.com.cn/apexinfo/dtd/product/page/object.dtd">
+<configurations>
+    <configuration
+            name="livecloud.server.plugins.product.AI"
+            description="AI"
+            service="com.apexinfo.livecloud.server.plugins.product.ai.AIObjectService"
+    />
+</configurations>

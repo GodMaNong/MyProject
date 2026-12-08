@@ -1,0 +1,12 @@
+{
+  "id": "livecloud/server/plugins/product/ai/select",
+  "version": "1.0.0-202607301705",
+  "description": "ai选择插件",
+  "dependencies": {
+    "plugins": [
+      {
+        "id": "livecloud/server/core"
+      }
+    ]
+  }
+}

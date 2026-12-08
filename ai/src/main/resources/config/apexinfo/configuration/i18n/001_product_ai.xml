@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configurations SYSTEM "http://apexinfo.com.cn/apexinfo/dtd/i18n.dtd">
+<configurations>
+    <configuration name="apexinfo.i18n.product.ai.message" description="AI国际化"/>
+    <configuration name="apexinfo.i18n.product.ai.page" description="AI界面国际化"/>
+</configurations>

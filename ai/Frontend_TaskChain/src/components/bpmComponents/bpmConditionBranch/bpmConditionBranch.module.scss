@@ -1,0 +1,223 @@
+.root {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+
+  .toolBar {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    top: calc(var(--spacing) / 2.5);
+    right: 0px;
+    width: 90%;
+
+    .placeholder {
+      margin-right: 0.5rem;
+      flex: 1;
+      color: #909399;
+      font-style: italic;
+      font-size: var(--font-size-describe);
+    }
+
+    .button {
+      font-size: var(--font-size-main);
+      background: #517cf4;
+      width: var(--btn-width);
+      min-width: 5rem;
+      height: var(--btn-height);
+      color: #E5EAF3;
+      border-radius: 4px;
+      gap: 0.3rem;
+      padding: var(--spacing);
+
+      &:hover {
+        background: rgb(42, 89, 138) !important;
+        border-color: rgb(33, 61, 91);
+        box-shadow: none !important;
+      }
+    }
+  }
+
+  .content {
+    width: 100%;
+    margin-top: var(--spacing);
+  }
+}
+
+.listBox-enter-top::before {
+  top: 0;
+  background: rgb(184, 149, 255);
+}
+
+.listBox-enter-bottom::after {
+  bottom: 0;
+  background: rgb(184, 149, 255);
+}
+
+.listBox {
+  width: 100%;
+  gap: var(--spacing);
+  flex-direction: column;
+
+  .item {
+    width: 100%;
+    border-radius: 4px;
+    border: 1px solid #4C4D4F;
+    flex-direction: column;
+
+    >div {
+      padding: 0.5rem;
+    }
+
+    .header {
+      width: 100%;
+      gap: 0.5rem;
+
+      .dragSvg {
+        flex: 1;
+        gap: 0.5rem;
+        color: #fff;
+      }
+
+      .delOperate {
+        color: red;
+        cursor: pointer;
+        gap: 0.5rem;
+      }
+    }
+
+    .component {
+      width: 100%;
+      border-bottom: 1px dotted #4C4D4F;
+      gap: 0.5rem;
+      flex-direction: column;
+
+      .componentItemBox {
+        width: 100%;
+        gap: 0.8rem;
+
+        .delItem {
+          cursor: pointer;
+          width: 2.5rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+      }
+
+      .componentItem {
+        flex: 1;
+        max-width: 13rem;
+        min-width: 13rem;
+
+        >div[class*="bpmPopover"] {
+          min-height: 2.5rem;
+          background: #1e293a;
+          border-color: #4C4D4F;
+          color: #CFD3DC;
+
+          &:hover {
+            border-color: #517CF4;
+          }
+
+          &:focus-within {
+            border-color: #517CF4;
+            box-shadow: 0px 0px 4px 0px #517CF4;
+          }
+        }
+
+        .openPopover {
+          border-color: #517CF4;
+          box-shadow: 0px 0px 4px 0px #517CF4;
+        }
+
+        .componentItemComponent {
+          width: 100%;
+          border: 1px solid #4c4d4f;
+          border-radius: 4px;
+          padding: 0px 0.3rem;
+          background: #1e293a;
+
+          &:hover {
+            border-color: #517CF4;
+          }
+
+          &:focus-within {
+            border-color: #517CF4;
+            box-shadow: 0px 0px 4px 0px #517CF4;
+          }
+
+          .arrow {
+            width: 2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+
+          >div {
+            min-height: 2.5rem;
+            background: transparent;
+            border-color: transparent;
+            color: #CFD3DC;
+
+            &:hover {
+              border-color: transparent;
+            }
+
+            &:focus-within {
+              border-color: transparent;
+              box-shadow: none;
+            }
+
+            >input {
+              color: #CFD3DC;
+
+              &::placeholder {
+                color: #CFD3DC;
+              }
+            }
+          }
+        }
+
+
+        >div[class*="select_selected"] {
+          box-shadow: 0px 0px 4px 0px #517CF4;
+          border-color: #517CF4;
+        }
+      }
+    }
+
+    .footer {
+      width: 100%;
+
+      .button {
+        font-size: var(--font-size-main);
+        background: #517cf4;
+        width: var(--btn-width);
+        min-width: 5rem;
+        height: var(--btn-height);
+        color: #E5EAF3;
+        border-radius: 4px;
+        gap: 0.3rem;
+        padding: var(--spacing);
+
+        &:hover {
+          background: rgb(42, 89, 138) !important;
+          border-color: rgb(33, 61, 91);
+          box-shadow: none !important;
+        }
+      }
+    }
+  }
+}
+
+.bpmPopover {
+  >div[class*="lb-MuiPopover-paper"] {
+    min-width: 10rem;
+    padding: var(--spacing);
+    background: #1e293a !important;
+    color: #CFD3DC !important;
+    border: 1px solid #4C4D4F;
+  }
+}

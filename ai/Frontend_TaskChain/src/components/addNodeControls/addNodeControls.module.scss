@@ -1,0 +1,88 @@
+$border: rgba(229, 231, 235, 0.5);
+
+.addNodeControls {
+  width: 100%;
+  height: 100%;
+  max-height: 31.25rem;
+  min-height: 31.25rem;
+  overflow: hidden;
+
+  .header {
+    width: 100%;
+    height: 2rem;
+    border: 1px solid $border;
+    border-radius: 4px;
+    gap: 0.3rem;
+    padding: 0 0.3rem;
+
+    &:focus-within {
+      border-color: #517CF4;
+    }
+
+    >div {
+      height: 100%;
+      color: #CFD3DC;
+      background: #1E293A !important;
+      border: none;
+
+      &:focus-within {
+        box-shadow: none;
+      }
+
+      >input {
+        color: #CFD3DC;
+
+        &::placeholder {
+          color: #CFD3DC;
+        }
+      }
+    }
+  }
+
+  .nodeList {
+    width: 100%;
+    height: auto;
+    max-height: calc(31.25rem - 2rem - var(--spacing));
+    margin-top: var(--spacing);
+    overflow: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing);
+    align-items: flex-start;
+    min-height: calc(31.25rem - 2rem - var(--spacing));
+    grid-auto-rows: 2rem;
+
+    .disabled {
+      color: var(--action-disabled);
+      opacity: var(--action-disabled-opacity);
+      cursor: not-allowed !important;
+
+      &:hover {
+        background: none !important;
+      }
+    }
+
+    .nodeItem {
+      width: 100%;
+      height: 2rem;
+      min-width: calc(50% - var(--spacing));
+      overflow: hidden;
+      cursor: move;
+
+      &:hover {
+        background: rgba(248, 248, 248, 0.5);
+      }
+
+      .nodeInfo {
+        gap: 0.5rem;
+        font-size: var(--font-size-main);
+
+        .nodeIcon {
+          width: var(--font-size-main);
+          height: var(--font-size-main);
+          margin-left: 0.5rem;
+        }
+      }
+    }
+  }
+}
